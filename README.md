@@ -30,7 +30,7 @@ Tier 1 Requirements
 * [x]	Live Average, Minimum and Maximum statistics
 * [x]	Threshold-based parking status
 * [x]	Structured and commented Arduino code using functions
-* [ ]	Analog sensor raw value (0–1023) displayed next to its converted value
+
 
 Tier 2 Requirements
 
