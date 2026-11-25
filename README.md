@@ -1,362 +1,250 @@
-🚗 Smart Parking System
+⸻
 
-Project Overview
+🎯 Target Tier
 
-The Smart Parking System is an Arduino-based parking management and gate control system integrated with a Node-RED Dashboard.
+Tier 2 – Advanced / Full Project
 
-The system monitors the distance of an approaching vehicle using an ultrasonic sensor, provides visual and audible warnings, automatically controls a servo-powered parking gate, monitors security using a tilt sensor, and provides real-time monitoring and control through Node-RED.
+This project targets Tier 2.
 
-The system supports both automatic and manual operation and includes safety features to prevent the gate from closing while a vehicle is detected.
+Tier 1 Requirements
+
+* [x]	Clear Smart Parking concept
+* [x]	At least two different sensors/inputs
+* [x]	Ultrasonic distance sensor
+* [x]	Tilt security sensor
+* [x]	Physical outputs/actuators react to sensor data
+* [x]	Real-time Arduino serial communication
+* [x]	Sensor data validation and processing in Node-RED
+* [x]	Invalid ultrasonic readings are filtered
+* [x]	Live sensor/status monitoring
+* [x]	Live chart showing distance over time
+* [x]	Distance gauge
+* [x]	Live Average, Minimum and Maximum statistics
+* [x]	Threshold-based FREE/OCCUPIED parking status
+* [x]	Structured and commented Arduino code
+
+Tier 2 Requirements
+
+* [x]	At least three input components: ultrasonic sensor, tilt switch, IR receiver and push button
+* [x]	Two-way communication between Node-RED and Arduino
+* [x]	OPEN GATE dashboard control changes the physical servo
+* [x]	CLOSE GATE dashboard control changes the physical servo
+* [x]	Safety check prevents unsafe gate closing
+* [x]	Adjustable parking threshold from the dashboard
+* [x]	Rolling statistics based on recent valid readings
+* [x]	Distance Trend: INCREASING / DECREASING / STABLE
+* [x]	RESET STATISTICS control
+* [x]	Two dashboard pages
+* [x]	Custom Dashboard 2 styling using ui-template and CSS
 
 ⸻
 
-🛠 Hardware Components
+📊 Live Statistics and Why They Are Useful
 
-The project uses:
+The dashboard uses recent valid ultrasonic readings to calculate live statistics.
 
-* Arduino
-* HC-SR04 Ultrasonic Sensor
-* Servo Motor
-* 16×2 LCD Display
-* IR Receiver and Remote Control
-* Tilt Sensor
-* Active Buzzer
-* Red LED
-* Yellow LED
-* Green LED
-* Push Button
-* Breadboard
-* Jumper Wires
-* USB connection to the computer
+Average Distance provides a more stable representation of recent vehicle distance than relying on one ultrasonic reading, which may fluctuate slightly.
+
+Minimum Distance shows the closest valid distance detected during the current statistics window.
+
+Maximum Distance shows the largest valid distance measured during the current statistics window.
+
+Distance Trend compares consecutive readings and indicates whether the vehicle is moving closer, moving farther away, or remaining approximately stable.
+
+Readings representing no valid ultrasonic detection (999) are filtered before they reach the chart and statistics. This prevents invalid measurements from distorting the visualisation and calculations.
+
+The RESET STATISTICS control clears the current statistics window so a new measurement session can begin.
 
 ⸻
 
-🔌 Arduino Pin Configuration
+🔌 Wiring Diagram and Physical Setup
 
-Component	Arduino Pin
-Push Button	D2
-Red LED	D3
-Yellow LED	D4
-Green LED	D5
-Active Buzzer	D6
-Servo Motor	D7
-IR Receiver	D8
-Ultrasonic TRIG	D9
-Ultrasonic ECHO	D10
-Tilt Sensor	D11
-LCD RS	A0
-LCD Enable	A1
-LCD D4	A2
-LCD D5	A3
-LCD D6	A4
-LCD D7	A5
+The project wiring diagram is included in:
+
+docs/wiring-diagram.png
+
+An interactive Tinkercad version of the circuit is available here:
+
+https://www.tinkercad.com/things/koToxGrvAsV-cool-snaget/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard%2Fdesigns%2Fall%3Fsort%3Dnewest&sharecode=NJj3Jwv7tVmtEBVsIGpSgM-nShvqynd5fhDwuB1z6Dc
+
+Photos of the completed physical Smart Parking System are included in:
+
+docs/setup-photo-1.jpg
+
+docs/setup-photo-2.jpg
+
+These photos show the final physical construction, Arduino, sensors, parking gate and other hardware components.
 
 ⸻
 
-🚦 Distance Detection
+🧩 Node-RED Dependencies
 
-The ultrasonic sensor continuously measures the distance between the parking system and an approaching vehicle.
+The additional Node-RED packages used by this project are documented in:
 
-Distance	System Behaviour
-More than 30 cm	System ready
-21–30 cm	Vehicle approaching
-11–20 cm	Slow down warning
-6–10 cm	Vehicle should move closer
-≤ 5 cm	Gate opens automatically in Auto Mode
+node-red/installed-nodes.txt
 
-The LCD displays the current system state, while the LEDs and buzzer provide visual and audible feedback.
+Main packages:
 
-⸻
+* @flowfuse/node-red-dashboard 1.37.0
+* node-red-node-serialport 2.0.3
 
-🚧 Automatic Gate System
+Node-RED version:
 
-The parking gate is controlled by a servo motor.
+* node-red 5.0.10
 
-When a vehicle reaches the required distance in Auto Mode, the gate opens automatically.
+Serial communication is configured at 9600 baud, 8 data bits, no parity and 1 stop bit.
 
-The gate remains open for approximately 10 seconds.
+The complete exported Node-RED flow is stored in:
 
-Before closing, the system checks the ultrasonic sensor again. If a vehicle is still detected within the safety zone, the gate remains open and displays:
-
-CAR IN GATE – PLEASE MOVE
-
-This prevents the gate from closing on a vehicle.
+node-red/flows.json
 
 ⸻
 
-🔐 Security System
+🔄 Data Processing and Serial Protocol
 
-A tilt sensor is used to detect unexpected movement or tampering.
+Arduino sends structured serial messages including:
 
-When the security sensor is triggered:
+Distance: 25.40
+GATE:OPEN
+GATE:CLOSED
+CARS:2
+SYSTEM:ON
+MODE:AUTO
+SECURITY:SAFE
 
-* The gate closes.
-* The red LED turns on.
-* The buzzer activates.
-* The LCD displays a security warning.
-* Node-RED displays ALARM.
+Node-RED Function nodes inspect incoming messages and only pass the expected data to the appropriate dashboard components.
 
-The alarm can be reset using the IR remote or the physical push button.
+For distance readings, the numeric part is extracted and converted to a number. Invalid/no-detection readings such as 999 are filtered before being used by the live chart and statistical calculations.
 
-⸻
+Communication also works in the opposite direction.
 
-🎮 IR Remote Functions
+Node-RED sends:
 
-Key	Function
-0	Reset security alarm
-1	Open gate
-2	Safely close gate
-3	Switch Auto / Manual mode
-4	Sound ON / OFF
-5	Display cars entered
-6	Display live distance
-7	Lock / Unlock gate
-8	Master System ON / OFF
-9	Demo mode
+OPEN
+CLOSE
+
+to Arduino through the serial output node.
+
+The Arduino validates these commands before changing the physical gate. In particular, a CLOSE request performs a distance safety check before moving the servo.
 
 ⸻
 
-📊 Node-RED Dashboard
-
-The Arduino communicates with Node-RED using serial communication at 9600 baud.
-
-Communication is two-way: Arduino sends live information to Node-RED, while Node-RED can send control commands back to the Arduino.
-
-The dashboard contains two main pages.
-
-⸻
-
-Page 1 – Smart Parking Live Monitor
-
-The Live Monitor displays:
-
-* Alarm Status
-* Mode Status
-* System Status
-* Gate Status
-* Parking Status
-* Live Distance Gauge
-* Distance Over Time Chart
-
-Sensor readings are displayed in real time.
-
-Invalid/no-detection ultrasonic readings such as 999 are filtered before being sent to the chart and statistical calculations.
-
-⸻
-
-Page 2 – Statistics & Control
-
-The Statistics & Control page contains:
-
-* Average Distance
-* Minimum Distance
-* Maximum Distance
-* Distance Trend
-* Adjustable Parking Threshold
-* Cars Entered Counter
-* OPEN GATE button
-* CLOSE GATE button
-* RESET STATISTICS button
-
-⸻
-
-📈 Live Statistics
-
-Node-RED calculates statistics from recent valid ultrasonic readings.
-
-The dashboard calculates:
-
-* Average Distance
-* Minimum Distance
-* Maximum Distance
-
-A rolling window of recent readings is used for these calculations.
-
-The Distance Trend indicates whether the measured distance is:
-
-* ↑ INCREASING
-* ↓ DECREASING
-* → STABLE
-
-The RESET STATISTICS button clears the stored statistics so a new calculation window can begin.
-
-⸻
-
-🎚 Adjustable Parking Threshold
-
-The dashboard includes an adjustable parking threshold slider.
-
-The user can modify the parking threshold while the system is running without changing the Arduino code.
-
-For example, when the threshold is set to 30 cm:
-
-* Distance ≤ 30 cm → OCCUPIED
-* Distance > 30 cm → FREE
-
-This allows the parking detection threshold to be adjusted directly from Node-RED.
-
-⸻
-
-🔄 Two-Way Communication
-
-The project implements two-way serial communication between Arduino and Node-RED.
-
-Arduino → Node-RED
-
-Arduino sends:
-
-* Distance
-* Gate Status
-* Cars Entered
-* System Status
-* Operating Mode
-* Security Status
-
-Node-RED → Arduino
-
-Node-RED sends control commands including:
-
-* OPEN
-* CLOSE
-
-The OPEN GATE dashboard button physically opens the servo-controlled gate.
-
-The CLOSE GATE button requests the gate to close.
-
-Before closing, Arduino performs a safety check using the ultrasonic sensor. If a vehicle is detected within 20 cm, the close command is rejected.
-
-This prevents the gate from closing on a vehicle.
-
-⸻
-
-🛡 Safety Features
-
-The project includes:
-
-* Vehicle detection before gate closing
-* Gate closing prevention when a vehicle is in the safety zone
-* Tilt-based security alarm
-* Security lock mode
-* Master ON/OFF control
-* Invalid ultrasonic reading filtering
-* Manual and automatic operation modes
-* Safe remote gate closing
-* Safe dashboard gate closing
-
-⸻
-
-🎨 Custom Dashboard Design
-
-The Node-RED Dashboard uses Dashboard 2 ui-template with custom CSS.
-
-The custom interface includes:
-
-* Custom dashboard header
-* Styled cards
-* Rounded interface elements
-* Improved spacing
-* Customized control buttons
-* 🟢 Green OPEN GATE button
-* 🔴 Red CLOSE GATE button
-* 🟠 Orange RESET STATISTICS button
-* Separate Live Monitor and Statistics & Control pages
-
-This provides a clearer and more product-like interface than the default Node-RED Dashboard styling.
-
-⸻
-
-⭐ Advanced Dashboard Features
-
-The completed dashboard includes:
-
-* Real-time sensor monitoring
-* Live distance gauge
-* Historical distance chart
-* Invalid-data filtering
-* Average, minimum and maximum calculations
-* Rolling statistics
-* Distance trend detection
-* Adjustable threshold
-* Threshold-based FREE/OCCUPIED status
-* Statistics reset
-* Two-way Arduino communication
-* Physical servo control from Node-RED
-* Gate safety checking
-* Multiple dashboard pages
-* Custom CSS styling
-
-⸻
-
-📁 Repository Files
-
-smartparking_final2short.ino
-
-This is the final Arduino code used by the completed Smart Parking System.
-
-It contains:
-
-* Ultrasonic distance sensing
-* Servo gate control
-* LCD control
-* LED indicators
-* Active buzzer control
-* IR remote control
-* Tilt security system
-* Vehicle counter
-* Automatic and manual modes
-* Gate safety logic
-* Serial communication
-* Node-RED OPEN/CLOSE command handling
-
-flows.json
-
-This is the exported Node-RED flow and Dashboard configuration.
-
-It contains:
-
-* Serial communication
-* Sensor data processing
-* Invalid reading filtering
-* Live distance gauge
-* Distance chart
-* Average / Minimum / Maximum statistics
-* Distance trend
-* Adjustable parking threshold
-* Parking status logic
-* Gate controls
-* Statistics reset
-* Dashboard pages
-* Custom CSS styling
-
-smartparking_final.ino
-
-This is an earlier version of the Arduino program kept in the repository for development history/reference.
-
-The final version used for the completed project is:
-
-smartparking_final2short.ino
+🗂 Repository Structure
+
+smart-parking-system/
+│
+├── arduino/
+│   └── smartparking_final2short.ino
+│
+├── node-red/
+│   ├── flows.json
+│   └── installed-nodes.txt
+│
+├── docs/
+│   ├── wiring-diagram.png
+│   ├── setup-photo-1.jpg
+│   └── setup-photo-2.jpg
+│
+└── README.md
+
+smartparking_final2short.ino is the final Arduino program.
+
+flows.json contains the complete Node-RED flow and dashboard configuration.
+
+installed-nodes.txt documents the additional Node-RED packages used.
+
+The docs folder contains the wiring diagram and photographs of the finished physical system.
 
 ⸻
 
 ▶️ How to Run the Project
 
-1. Connect the Arduino and all hardware components.
-2. Open smartparking_final2short.ino in the Arduino IDE.
-3. Upload the program to the Arduino.
-4. Keep the Arduino connected through USB.
-5. Close the Arduino Serial Monitor if it is using the serial port.
-6. Start Node-RED.
-7. Import flows.json if the flow is not already installed.
-8. Deploy the Node-RED flow.
-9. Ensure the Arduino serial connection is configured at 9600 baud.
-10. Open the Node-RED Dashboard.
-11. Use Smart Parking – Live Monitor for real-time monitoring.
-12. Use Statistics & Control for statistics, threshold adjustment and gate control.
+1. Connect the Smart Parking hardware to the Arduino.
+2. Open arduino/smartparking_final2short.ino in Arduino IDE.
+3. Install the required Arduino libraries:
+    * LiquidCrystal
+    * Servo
+    * IRremote
+4. Upload the sketch to the Arduino.
+5. Keep the Arduino connected through USB.
+6. Close Arduino Serial Monitor before starting Node-RED so the serial port is available.
+7. Start Node-RED.
+8. Install the Node-RED packages listed in node-red/installed-nodes.txt if required.
+9. Import node-red/flows.json.
+10. Configure the Arduino serial port at 9600 baud, 8N1.
+11. Deploy the flow.
+12. Open the Node-RED Dashboard.
+13. Use Smart Parking – Live Monitor for real-time monitoring.
+14. Use Statistics & Control for statistics, threshold adjustment and gate control.
+
+The COM port number may differ between computers and should be selected according to the connected Arduino.
+
+⸻
+
+📝 Process & Reflection
+
+The project was developed iteratively, beginning with individual Arduino components before integrating them into the complete Smart Parking System.
+
+The first stage involved testing the ultrasonic sensor, LEDs, LCD, active buzzer, servo motor, IR remote, push button and tilt switch. The components were then combined to create automatic and manual parking-gate operation, visual and audible feedback, vehicle detection and a security system.
+
+A major development challenge was establishing reliable serial communication between Arduino and Node-RED. The serial connection was tested independently before the dashboard was expanded. Structured serial messages were then used so Node-RED could distinguish distance measurements, gate state, system state, operating mode, security state and the vehicle counter.
+
+Another challenge was the ultrasonic sensor’s invalid/no-detection value of 999. Initially this produced large spikes in the live chart and would have distorted the statistics. A filtering stage was added so these readings are ignored by the chart and statistical calculations.
+
+The dashboard was developed progressively. It began with live distance monitoring and was expanded with a gauge, historical chart, parking and gate states, system information, Average/Minimum/Maximum calculations, rolling statistics, distance trend and an adjustable parking threshold.
+
+Two-way communication was then implemented. OPEN GATE and CLOSE GATE controls send commands from Node-RED to Arduino and physically control the servo. Safety remained part of the Arduino logic: a dashboard CLOSE request is rejected if a vehicle is detected within the safety zone.
+
+The final dashboard was divided into Live Monitor and Statistics & Control pages and customized using Dashboard 2 ui-template and CSS. This improved usability and made the interface closer to a finished product.
+
+Through this project I learned how embedded hardware, real-time sensing, serial communication, data validation, live statistics and dashboard design can be integrated into one interactive system. I also learned the importance of testing each layer separately before combining the full system.
+
+⸻
+
+🤖 Sources, Tools and AI Assistance
+
+Tools and technologies used during development:
+
+* Arduino IDE
+* Arduino LiquidCrystal library
+* Arduino Servo library
+* Arduino IRremote library
+* Node-RED
+* FlowFuse Dashboard 2
+* Node-RED Serial Port nodes
+* Tinkercad Circuits
+* GitHub
+
+AI assistance: ChatGPT was used as a learning and debugging assistant during the project. It helped explain Arduino and Node-RED behaviour, troubleshoot serial communication, organise and review code, develop and debug dashboard logic, review assignment requirements, and improve project documentation.
+
+The physical hardware behaviour, Arduino integration, Node-RED communication, dashboard controls, safety behaviour and statistics were tested during development.
+
+⸻
+
+🎥 Demo
+
+The project demonstration shows the physical Smart Parking System and Node-RED Dashboard operating together.
+
+The demonstration includes:
+
+* Live ultrasonic distance readings
+* Distance gauge and live chart
+* FREE / OCCUPIED parking status
+* Adjustable parking threshold
+* Average, Minimum and Maximum statistics
+* Distance Trend
+* Statistics reset
+* Automatic gate operation
+* Dashboard OPEN GATE control
+* Dashboard CLOSE GATE control
+* Gate safety check
+* System / Mode / Gate / Security status
+* Two-way Arduino ↔ Node-RED communication
 
 ⸻
 
 🎯 Final Result
 
-The completed Smart Parking System combines embedded hardware, real-time sensing, automated control, security monitoring, safety logic, live statistics, data visualization and two-way communication.
+The completed Smart Parking System combines physical sensing, automated gate control, safety logic, security monitoring, real-time data processing, live statistics, visualization and two-way communication.
 
-The system can monitor approaching vehicles, automatically operate a physical parking gate, prevent unsafe gate closing, provide security alerts, calculate live statistics and allow real-time monitoring and control through a customized Node-RED Dashboard.
+The system monitors approaching vehicles, controls a physical parking gate, prevents unsafe gate closing, reports system states, calculates useful live statistics and provides real-time monitoring and control through a customized Node-RED Dashboard.
