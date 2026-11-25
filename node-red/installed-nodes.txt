@@ -1,0 +1,12 @@
+Extra Node-RED nodes used in the Smart Parking System:
+
+@flowfuse/node-red-dashboard 1.37.0
+- Used to create the Smart Parking Live Monitor and Statistics & Control dashboard pages.
+- Provides the gauge, chart, text, slider, buttons and ui-template/custom CSS.
+
+node-red-node-serialport 2.0.3
+- Used for two-way serial communication between Node-RED and the Arduino.
+- Serial configuration: 9600 baud, 8 data bits, no parity, 1 stop bit.
+
+Node-RED version:
+node-red 5.0.10
