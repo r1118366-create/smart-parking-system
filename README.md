@@ -2,11 +2,11 @@
 
 Concept
 
-The Smart Parking System is an Arduino and Node-RED based parking assistant designed to make vehicle entry safer and easier. An ultrasonic sensor continuously measures the distance of an approaching vehicle, while LEDs, an LCD, a servo-controlled barrier and other outputs provide immediate physical feedback.
+The Smart Parking System is an Arduino and Node-RED based parking assistant designed to make vehicle entry safer and easier. An ultrasonic sensor measures the distance of an approaching vehicle, while a DHT11 sensor monitors temperature and humidity around the parking area.
 
-The system can automatically open the gate when a vehicle reaches the required distance and includes safety logic to prevent the gate from closing while a vehicle is detected. An IR remote and physical button provide additional local controls.
+The system automatically controls a servo-operated parking barrier and uses LEDs, an LCD and a buzzer to provide physical feedback. Safety logic prevents the gate from closing while a vehicle is detected.
 
-A Node-RED dashboard allows the user to monitor the system in real time, view distance history and live statistics, adjust the parking threshold and control the physical gate remotely. The project demonstrates how real-world sensor data can be transformed into meaningful information and two-way control.
+An IR remote and physical push button provide local controls, while a Node-RED dashboard provides real-time monitoring, statistics, adjustable settings and two-way gate control. The project demonstrates how multiple sensors, physical outputs, real-time data processing and dashboard control can work together in one interactive system.
 
 ⸻
 
@@ -19,22 +19,21 @@ This project targets Tier 2.
 Tier 1 Requirements
 
 * [x]	Clear Smart Parking concept
-* [x]	At least two different measuring inputs
-* [x]	Physical outputs/actuators react to sensor data
-* [x]	Arduino sends data over serial
+* [x]	At least two different measuring sensors: HC-SR04 and DHT11
+* [x]	Physical outputs and actuators react to sensor data
+* [x]	Arduino sends sensor and system data over Serial
 * [x]	Node-RED processes and validates incoming messages
 * [x]	Invalid ultrasonic readings are filtered
 * [x]	Real-time dashboard monitoring
 * [x]	Distance history chart
 * [x]	Distance gauge
-* [x]	Live Average, Minimum and Maximum statistics
-* [x]	Threshold-based parking status
+* [x]	Live statistics
+* [x]	Threshold-based parking status and humidity warning
 * [x]	Structured and commented Arduino code using functions
-
 
 Tier 2 Requirements
 
-* [x]	At least three input components: ultrasonic sensor, tilt switch, IR receiver and push button
+* [x]	At least three input components: Ultrasonic sensor, DHT11 sensor, IR receiver and push button
 * [x]	Two-way Arduino ↔ Node-RED communication
 * [x]	OPEN GATE dashboard control changes the physical servo
 * [x]	CLOSE GATE dashboard control changes the physical servo
@@ -54,15 +53,15 @@ The project uses:
 
 * Arduino UNO
 * HC-SR04 Ultrasonic Sensor
+* DHT11 Temperature and Humidity Sensor
 * Servo Motor
 * 16×2 LCD Display
 * IR Receiver and Remote Control
-* Tilt Switch
+* Push Button
 * Active Buzzer
 * Red LED
 * Yellow LED
 * Green LED
-* Push Button
 * Potentiometer for LCD contrast
 * Breadboard
 * Resistors
@@ -81,9 +80,9 @@ Green LED	D5
 Active Buzzer	D6
 Servo Motor Signal	D7
 IR Receiver Signal	D8
-Ultrasonic TRIG	D9
-Ultrasonic ECHO	D10
-Tilt Switch	D11
+HC-SR04 TRIG	D9
+HC-SR04 ECHO	D10
+DHT11 Signal	D11
 LCD RS	A0
 LCD Enable	A1
 LCD D4	A2
@@ -91,13 +90,15 @@ LCD D5	A3
 LCD D6	A4
 LCD D7	A5
 
+The DHT11 module is powered using 5V and GND.
+
 The LCD contrast pin (VO) is connected to the middle pin of a potentiometer. The two outer potentiometer pins are connected to 5V and GND.
 
 ⸻
 
-🚦 Distance Detection
+📏 Ultrasonic Distance Detection
 
-The ultrasonic sensor continuously measures the distance between the parking system and an approaching vehicle.
+The HC-SR04 continuously measures the distance between the parking system and an approaching vehicle.
 
 Distance	System Behaviour
 More than 30 cm	System ready
@@ -108,45 +109,90 @@ More than 30 cm	System ready
 
 The LCD displays the current system state while the LEDs and buzzer provide visual and audible feedback.
 
+Invalid/no-detection ultrasonic readings such as 999 are filtered before being used by the Node-RED chart and statistical calculations.
+
+⸻
+
+🌡️ DHT11 Temperature & Humidity Monitoring
+
+The DHT11 measures the temperature and relative humidity around the Smart Parking System.
+
+Arduino reads the DHT11 approximately every 2 seconds and sends the measurements to Node-RED using structured Serial messages:
+
+TEMP:22.8
+
+HUM:50.0
+
+Node-RED separates these messages using dedicated processing functions:
+
+* temperature logic processes TEMP: messages.
+* humidity logic processes HUM: messages.
+
+The processed values are displayed live on the dashboard as:
+
+* Temperature °C
+* Humidity %
+
+⸻
+
+💧 Humidity Warning
+
+The project includes a physical humidity warning.
+
+When humidity reaches 60% or higher:
+
+* The red LED turns on.
+* The LCD displays a high-humidity warning.
+* The warning remains active for a maximum of 10 seconds.
+
+The physical push button can acknowledge and turn off the current humidity warning.
+
+Humidity Alert Cut-Off
+
+Remote key 0 works as a master ON/OFF switch for the humidity alert.
+
+When the alert is disabled:
+
+* Any active humidity warning is cancelled immediately.
+* The red LED turns off.
+* The humidity warning remains disabled even if humidity is still above 60%.
+
+Pressing key 0 again enables the humidity warning system.
+
 ⸻
 
 🚧 Automatic Gate System
 
-The parking gate is controlled using a servo motor.
+The parking barrier is controlled by a servo motor.
 
 When a vehicle reaches the required distance in Auto Mode, the gate opens automatically.
 
 The gate remains open for approximately 10 seconds.
 
-Before closing, the system checks the ultrasonic sensor again.
+Before closing, Arduino checks the ultrasonic sensor again.
 
-If a vehicle is still detected within the safety zone, the gate remains open and displays:
+If a vehicle is still detected within the safety zone, the gate remains open and the LCD displays:
 
 CAR IN GATE – PLEASE MOVE
 
-This prevents the gate from closing on a vehicle.
+This prevents the gate from closing while a vehicle is in the gate area.
 
 ⸻
 
-🔐 Security System
+🔘 Physical Push Button
 
-A tilt switch is used to detect unexpected movement or tampering.
+The physical push button has two functions.
 
-When the security system is triggered:
+During an active humidity warning, pressing the button acknowledges and turns off the current warning.
 
-* The gate closes.
-* The red LED turns on.
-* The LCD displays a security warning.
-* Node-RED displays ALARM.
-
-The alarm can be reset using the IR remote or the physical push button.
+When no humidity warning is active, the push button provides manual access by opening the parking gate.
 
 ⸻
 
 🎮 IR Remote Functions
 
 Key	Function
-0	Reset security alarm
+0	Humidity Alert ON / OFF
 1	Open gate
 2	Safely close gate
 3	Switch Auto / Manual mode
@@ -161,27 +207,32 @@ Key	Function
 
 📊 Node-RED Dashboard
 
-The Arduino communicates with Node-RED using serial communication at 9600 baud.
+Arduino communicates with Node-RED through Serial communication at 9600 baud.
 
-Communication is two-way: Arduino sends live information to Node-RED, while Node-RED can send control commands back to the Arduino.
+Communication is two-way:
 
-The dashboard contains two main pages.
+Arduino → Node-RED: sensor readings and system states.
+
+Node-RED → Arduino: physical gate control commands.
+
+The dashboard is divided into two pages.
 
 Page 1 – Smart Parking Live Monitor
 
 The Live Monitor displays:
 
-* Alarm Status
 * Mode Status
 * System Status
 * Gate Status
+* Temperature °C
+* Humidity %
 * Parking Status
 * Live Distance Gauge
 * Distance Over Time Chart
 
-Sensor readings are displayed in real time.
+Temperature and humidity are updated from the DHT11 readings sent by Arduino.
 
-Invalid/no-detection ultrasonic readings such as 999 are filtered before being sent to the chart and statistical calculations.
+The distance gauge and chart display valid ultrasonic measurements in real time.
 
 Page 2 – Statistics & Control
 
@@ -191,8 +242,8 @@ The Statistics & Control page contains:
 * Minimum Distance
 * Maximum Distance
 * Distance Trend
-* Adjustable Parking Threshold
 * Cars Entered Counter
+* Adjustable Parking Threshold
 * OPEN GATE button
 * CLOSE GATE button
 * RESET STATISTICS button
@@ -201,75 +252,88 @@ The Statistics & Control page contains:
 
 📈 Live Statistics and Why They Are Useful
 
-Node-RED calculates statistics from recent valid ultrasonic distance measurements.
+Node-RED calculates statistics using recent valid ultrasonic measurements.
 
 Average Distance
 
-The average provides a more stable representation of vehicle distance than relying on one measurement because individual ultrasonic readings can fluctuate slightly.
+Average Distance provides a more stable representation of recent vehicle distance than relying on one individual ultrasonic measurement.
 
 Minimum Distance
 
-The minimum shows the closest valid distance detected during the current statistics window. This helps identify how close a vehicle has approached the gate.
+Minimum Distance shows the closest valid distance detected during the current statistics window.
 
 Maximum Distance
 
-The maximum shows the largest valid distance recorded during the current statistics window.
+Maximum Distance shows the largest valid distance recorded during the current statistics window.
 
 Distance Trend
 
-The Distance Trend compares recent measurements and reports whether the measured distance is:
+Distance Trend compares recent measurements and reports whether the distance is:
 
 * ↑ INCREASING
 * ↓ DECREASING
 * → STABLE
 
-This provides information that a single distance value cannot show because it indicates whether the vehicle is approaching, moving away or remaining approximately stationary.
+This helps indicate whether the vehicle is approaching, moving away or remaining approximately stationary.
 
-Invalid/no-detection ultrasonic readings such as 999 are filtered before reaching the chart and statistics so that they do not create misleading spikes or distort the calculations.
+Invalid/no-detection ultrasonic readings such as 999 are filtered before reaching the chart and statistical calculations.
 
-The RESET STATISTICS button clears the current statistics window and starts a new measurement session.
+The RESET STATISTICS control clears the current statistics window and starts a new measurement session.
 
 ⸻
 
 🎚 Adjustable Parking Threshold
 
-The dashboard includes an adjustable parking threshold slider.
-
-The user can modify the parking threshold while the system is running without changing the Arduino code.
+The dashboard includes an adjustable parking threshold.
 
 For example, when the threshold is set to 30 cm:
 
 * Distance ≤ 30 cm → OCCUPIED
 * Distance > 30 cm → FREE
 
+The user can change this threshold from the dashboard while the system is running without modifying the Arduino code.
+
 ⸻
 
-🔄 Two-Way Communication
+🔄 Serial Communication
 
-Arduino sends structured serial messages including:
+Arduino sends structured messages including:
 
 Distance: 25.40
+
+TEMP:22.8
+
+HUM:50.0
+
 GATE:OPEN
+
 GATE:CLOSED
+
 CARS:2
+
 SYSTEM:ON
+
 MODE:AUTO
-SECURITY:SAFE
 
-Node-RED processes these messages and routes the relevant information to the dashboard.
+Node-RED Function nodes inspect the incoming messages and only pass relevant values to the appropriate dashboard components.
 
-Communication also works from Node-RED back to Arduino.
+⸻
 
-The dashboard sends:
+↔️ Two-Way Gate Control
+
+Node-RED sends the commands:
 
 OPEN
+
 CLOSE
 
-The OPEN GATE dashboard control physically opens the servo-controlled gate.
+to Arduino through the Serial output node.
 
-The CLOSE GATE control requests the gate to close.
+The OPEN GATE dashboard button physically opens the servo-controlled gate.
 
-Before closing, Arduino performs a safety check using the ultrasonic sensor. If a vehicle is detected inside the safety zone, the close request is rejected.
+The CLOSE GATE dashboard button requests the gate to close.
+
+Before closing, Arduino performs an ultrasonic safety check. If a vehicle is detected within the safety zone, the CLOSE request is rejected.
 
 ⸻
 
@@ -278,28 +342,29 @@ Before closing, Arduino performs a safety check using the ultrasonic sensor. If 
 The project includes:
 
 * Vehicle detection before gate closing
-* Gate closing prevention when a vehicle is inside the safety zone
-* Tilt-based security alarm
-* Security lock mode
-* Master ON/OFF control
+* Prevention of unsafe gate closing
+* Humidity warning
+* Manual humidity alert cut-off
+* Gate Lock Mode
+* Master System ON/OFF
 * Invalid ultrasonic reading filtering
-* Manual and automatic operating modes
-* Safe remote gate closing
-* Safe dashboard gate closing
+* Manual and automatic gate modes
+* Safe IR remote gate closing
+* Safe Node-RED dashboard gate closing
 
 ⸻
 
 🎨 Custom Dashboard Design
 
-The Node-RED Dashboard uses Dashboard 2 ui-template with custom CSS.
+The Node-RED Dashboard uses FlowFuse Dashboard 2 with ui-template and custom CSS.
 
-The custom interface includes:
+The interface includes:
 
 * Custom dashboard header
-* Styled cards
+* Styled information cards
 * Rounded interface elements
 * Improved spacing
-* Customized control buttons
+* Temperature and Humidity displays
 * Green OPEN GATE button
 * Red CLOSE GATE button
 * Orange RESET STATISTICS button
@@ -313,11 +378,21 @@ The wiring diagram is stored at:
 
 docs/wiring-diagram.png
 
-An interactive Tinkercad version of the circuit is available here:
+The updated final circuit uses:
 
-https://www.tinkercad.com/things/koToxGrvAsV-cool-snaget/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard%2Fdesigns%2Fall%3Fsort%3Dnewest&sharecode=NJj3Jwv7tVmtEBVsIGpSgM-nShvqynd5fhDwuB1z6Dc
+D11 → DHT11 Signal
 
-Photos of the completed physical Smart Parking System are stored as:
+instead of the original tilt switch.
+
+The DHT11 is also connected to:
+
+5V → DHT11 VCC
+
+GND → DHT11 GND
+
+An interactive Tinkercad version of the circuit is included in the project documentation.
+
+Photos of the completed physical system are stored as:
 
 docs/setup-photo-1.jpg
 
@@ -327,7 +402,7 @@ docs/setup-photo-2.jpg
 
 🧩 Node-RED Dependencies
 
-The additional Node-RED packages used by this project are documented in:
+The additional Node-RED packages used by the project are documented in:
 
 node-red/installed-nodes.txt
 
@@ -340,7 +415,7 @@ Node-RED version:
 
 * node-red 5.0.10
 
-The complete exported Node-RED flow is stored in:
+The final exported Node-RED flow is stored in:
 
 node-red/flows.json
 
@@ -356,28 +431,30 @@ Arduino
     * LiquidCrystal
     * Servo
     * IRremote
+    * DHT sensor library by Adafruit
+    * Adafruit Unified Sensor
 4. Select the correct Arduino board and COM port.
 5. Upload the sketch.
-6. Keep the Arduino connected through USB.
-7. Close Arduino Serial Monitor before starting Node-RED so the serial port is available.
+6. Keep Arduino connected through USB.
+7. Close Arduino Serial Monitor before starting Node-RED so the Serial port is available.
 
 Node-RED
 
 1. Start Node-RED.
-2. Install the packages listed in node-red/installed-nodes.txt if necessary.
+2. Install the packages listed in node-red/installed-nodes.txt if required.
 3. Import node-red/flows.json.
-4. Select the COM port used by the Arduino.
-5. Configure serial communication as:
+4. Select the Serial port used by Arduino.
+5. Configure Serial communication as:
     * 9600 baud
     * 8 data bits
     * No parity
     * 1 stop bit
 6. Deploy the flow.
 7. Open the Node-RED Dashboard.
-8. Use Smart Parking – Live Monitor for real-time monitoring.
+8. Use Smart Parking – Live Monitor for real-time sensor monitoring.
 9. Use Statistics & Control for statistics, threshold adjustment and gate control.
 
-The COM port number may differ between computers and should be selected according to the connected Arduino.
+The COM port may be different on another computer and should be changed to match the connected Arduino.
 
 ⸻
 
@@ -385,37 +462,39 @@ The COM port number may differ between computers and should be selected accordin
 
 Plan vs. What Actually Happened
 
-My original plan was to build an Arduino parking system using distance sensing and a servo-controlled barrier, followed by a simple Node-RED dashboard for monitoring.
+My original plan was to build an Arduino parking system using distance sensing and a servo-controlled barrier, followed by a simple Node-RED dashboard.
 
-During development, the project became more advanced than the original plan. I added an LCD, LEDs, buzzer, IR remote, push button, tilt-based security feature, automatic and manual modes, vehicle counting, safety logic and two-way communication between Node-RED and Arduino.
+During development, the project became more advanced. I added an LCD, LEDs, buzzer, IR remote, push button, environmental monitoring, automatic and manual modes, vehicle counting, safety logic and two-way communication between Arduino and Node-RED.
 
-The dashboard also developed from a basic distance display into two dedicated pages containing a gauge, historical chart, system states, adjustable threshold, gate controls and live statistics.
+The Node-RED dashboard also developed from a basic distance display into two dedicated pages containing live sensor information, a gauge, historical chart, system states, adjustable threshold, gate controls and live statistics.
 
-Biggest Problem and How I Solved It
+Biggest Problems and How I Solved Them
 
-One of the biggest problems was establishing reliable communication between Arduino and Node-RED while handling several different types of serial messages.
+One challenge was reliable communication between Arduino and Node-RED while handling several different types of Serial messages.
 
-I solved this by using structured messages such as Distance:, GATE:, SYSTEM:, MODE: and SECURITY:. Node-RED Function nodes inspect incoming messages and send each type of information to the correct dashboard component.
+I solved this by using structured messages such as Distance:, TEMP:, HUM:, GATE:, SYSTEM: and MODE:. Node-RED Function nodes inspect the messages and send each type of information to the appropriate dashboard component.
 
-Another problem was invalid ultrasonic measurements represented by 999. These values created unrealistic spikes in the chart and could distort the statistics. I added filtering in Node-RED so invalid readings are ignored before reaching the chart and statistical calculations.
+Another problem was invalid ultrasonic readings represented by 999. These values created unrealistic spikes in the chart and could distort the statistics. Filtering was added so invalid readings are ignored.
 
-Two-way gate control also required additional safety logic. Instead of allowing the dashboard to close the gate immediately, Arduino checks the ultrasonic distance first and rejects the command if a vehicle is still inside the safety zone.
+The original design also used a tilt switch for security monitoring. During physical testing, the tilt switch was too sensitive to small movements and could interfere with normal operation. I replaced it with a DHT11 temperature and humidity sensor. The DHT11 provided more stable measurements and allowed the project to include environmental monitoring and a humidity-based warning.
+
+Two-way gate control also required additional safety logic. Arduino checks the ultrasonic distance before accepting a request to close the physical gate.
 
 What I Would Do Differently
 
-If I developed the project again, I would design the serial communication format and repository structure earlier instead of reorganising them near the end of development.
+If I developed the project again, I would design the Serial communication format and repository structure earlier.
 
-I would also test the complete Arduino–Node-RED communication earlier while adding components one at a time. This would make debugging easier because hardware, serial communication and dashboard problems could be isolated more quickly.
+I would also test each sensor independently before integrating it into the complete system. This became especially useful when replacing the original tilt switch with the DHT11.
 
-For the physical construction, I would plan the final component positions and cable routing before assembling the complete model. This would make the finished system cleaner and reduce unnecessary wiring changes.
+For the physical construction, I would plan the final component positions and cable routing earlier to reduce wiring changes near the end of development.
 
-Overall, the project taught me that testing individual parts first and then integrating them gradually is more reliable than building the entire system at once.
+Overall, the project taught me that testing individual components first and integrating them gradually makes complex hardware and software systems easier to debug.
 
 ⸻
 
 🤖 AI Assistance
 
-ChatGPT was used as a learning and debugging assistant during the project, including help with troubleshooting Arduino and Node-RED, serial communication, dashboard development, and project documentation.
+ChatGPT was used as a learning and debugging assistant during the project, including help with troubleshooting Arduino and Node-RED, Serial communication, dashboard development, and project documentation.
 
 All submitted functionality was tested on the physical system during development.
 
@@ -427,6 +506,8 @@ All submitted functionality was tested on the physical system during development
 * LiquidCrystal
 * Servo
 * IRremote
+* Adafruit DHT Sensor Library
+* Adafruit Unified Sensor
 * Node-RED
 * FlowFuse Dashboard 2
 * Node-RED Serial Port nodes
@@ -453,28 +534,31 @@ smart-parking-system/
 
 🎥 Demo
 
-The project demonstration shows the physical Smart Parking System and Node-RED Dashboard operating together.
-
-The demonstration includes:
+The project demonstration includes:
 
 * Live ultrasonic distance readings
-* Distance gauge and live chart
+* Live Temperature
+* Live Humidity
+* Humidity warning and remote cut-off
+* Distance gauge
+* Distance history chart
 * FREE / OCCUPIED parking status
 * Adjustable parking threshold
-* Average, Minimum and Maximum statistics
+* Average, Minimum and Maximum distance
 * Distance Trend
 * Statistics reset
 * Automatic gate operation
+* Manual gate operation
 * Dashboard OPEN GATE control
 * Dashboard CLOSE GATE control
 * Gate safety check
-* System / Mode / Gate / Security status
+* System / Mode / Gate status
 * Two-way Arduino ↔ Node-RED communication
 
 ⸻
 
 🎯 Final Result
 
-The completed Smart Parking System combines physical sensing, automated gate control, safety logic, security monitoring, real-time data processing, live statistics, visualization and two-way communication.
+The Smart Parking System combines vehicle distance sensing, temperature and humidity monitoring, automated gate control, safety logic, real-time data processing, statistics, visualization and two-way communication.
 
-The system monitors approaching vehicles, controls a physical parking gate, prevents unsafe gate closing, reports system states, calculates useful live statistics and provides real-time monitoring and control through a customized Node-RED Dashboard.
+The system monitors approaching vehicles, measures environmental conditions, controls a physical parking barrier, prevents unsafe gate closing and provides real-time monitoring and control through a customized Node-RED Dashboard.
