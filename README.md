@@ -6,7 +6,7 @@ The Smart Parking System is an Arduino and Node-RED based parking assistant desi
 
 The system automatically controls a servo-operated parking barrier and uses LEDs, an LCD and a buzzer to provide physical feedback. Safety logic prevents the gate from closing while a vehicle is detected.
 
-An IR remote and physical push button provide local controls, while a Node-RED dashboard provides real-time monitoring, statistics, adjustable settings and two-way gate control. The project demonstrates how multiple sensors, physical outputs, real-time data processing and dashboard control can work together in one interactive system.
+An IR remote and physical push button provide local controls, while a Node-RED dashboard provides real-time monitoring, statistics, adjustable settings and two-way gate control.
 
 ⸻
 
@@ -181,11 +181,10 @@ This prevents the gate from closing while a vehicle is in the gate area.
 
 🔘 Physical Push Button
 
-The physical push button has two functions.
+The physical push button has two functions:
 
-During an active humidity warning, pressing the button acknowledges and turns off the current warning.
-
-When no humidity warning is active, the push button provides manual access by opening the parking gate.
+* During an active humidity warning, pressing the button acknowledges and turns off the current warning.
+* When no humidity warning is active, the push button provides manual access by opening the parking gate.
 
 ⸻
 
@@ -211,9 +210,8 @@ Arduino communicates with Node-RED through Serial communication at 9600 baud.
 
 Communication is two-way:
 
-Arduino → Node-RED: sensor readings and system states.
-
-Node-RED → Arduino: physical gate control commands.
+* Arduino → Node-RED: sensor readings and system states.
+* Node-RED → Arduino: physical gate control commands.
 
 The dashboard is divided into two pages.
 
@@ -221,11 +219,11 @@ Page 1 – Smart Parking Live Monitor
 
 The Live Monitor displays:
 
+* Temperature °C
+* Humidity %
 * Mode Status
 * System Status
 * Gate Status
-* Temperature °C
-* Humidity %
 * Parking Status
 * Live Distance Gauge
 * Distance Over Time Chart
@@ -374,29 +372,25 @@ The interface includes:
 
 🔌 Wiring and Physical Setup
 
-The wiring diagram is stored at:
+The final wiring diagram is stored at:
 
-docs/wiring-diagram.png
+docs/wiring-diagram.jpeg
 
-The updated final circuit uses:
+The final circuit uses:
 
-D11 → DHT11 Signal
+* D11 → DHT11 DATA / S
+* 5V → DHT11 VCC
+* GND → DHT11 GND
 
-instead of the original tilt switch.
+The wiring diagram also documents the final Arduino pin configuration, LCD connections, LEDs, ultrasonic sensor, servo motor, IR receiver, buzzer, push button and LCD contrast potentiometer.
 
-The DHT11 is also connected to:
+Photos of the completed physical Smart Parking System are stored as:
 
-5V → DHT11 VCC
+* docs/picture 1.jpeg
+* docs/picture2.jpeg
+* docs/picture 3.jpeg
 
-GND → DHT11 GND
-
-An interactive Tinkercad version of the circuit is included in the project documentation.
-
-Photos of the completed physical system are stored as:
-
-docs/setup-photo-1.jpg
-
-docs/setup-photo-2.jpg
+The physical setup photos show the completed parking model, Arduino and breadboard wiring, LCD display, ultrasonic vehicle detection and the system operating in real time.
 
 ⸻
 
@@ -525,9 +519,11 @@ smart-parking-system/
 │   ├── flows.json
 │   └── installed-nodes.txt
 ├── docs/
-│   ├── wiring-diagram.png
-│   ├── setup-photo-1.jpg
-│   └── setup-photo-2.jpg
+│   ├── README.md
+│   ├── wiring-diagram.jpeg
+│   ├── picture 1.jpeg
+│   ├── picture2.jpeg
+│   └── picture 3.jpeg
 └── README.md
 
 ⸻
