@@ -233,7 +233,9 @@ For example, when the threshold is set to 30 cm:
 - Distance ≤ 30 cm → OCCUPIED
 - Distance > 30 cm → FREE
 The user can change this threshold from the dashboard while the system is running without modifying the Arduino code.
+
 🔄 Serial Communication
+
 Arduino sends structured messages including:
 
 Distance: 25.40
@@ -335,7 +337,9 @@ Photos of the completed physical Smart Parking System are stored as:
 - docs/picture2.jpeg
 - docs/picture 3.jpeg
 The physical setup photos show the completed parking model, Arduino and breadboard wiring, LCD display, ultrasonic vehicle detection and the system operating in real time.
+
 🧩 Node-RED Dependencies
+
 The additional Node-RED packages used by the project are documented in:
 
 node-red/installed-nodes.txt
@@ -348,7 +352,9 @@ Node-RED version:
 The final exported Node-RED flow is stored in:
 
 node-red/flows.json
+
 ▶️ How to Run the Project
+
 Arduino
 1. Connect the Smart Parking hardware to the Arduino UNO.
 2. Open arduino/SmartParking_Memory/SmartParking_Memory.ino in Arduino IDE.
@@ -377,7 +383,9 @@ Node-RED
 8. Use Smart Parking – Live Monitor for real-time sensor monitoring.
 9. Use Statistics & Control for statistics, threshold adjustment and gate control.
 The COM port may be different on another computer and should be changed to match the connected Arduino.
+
 📝 Process & Reflection
+
 Plan vs. What Actually Happened
 My original plan was to build a distance-based parking assistant with a servo barrier and a simple dashboard. During development, I added an LCD, LEDs, buzzer, remote control, push button, environmental monitoring and two-way communication. The dashboard evolved into two pages with adjustable settings and advanced statistics.
 Biggest Problem and How I Solved It
@@ -455,7 +463,9 @@ The project demonstration includes:
 - Gate safety check
 - System / Mode / Gate status
 - Two-way Arduino ↔ Node-RED communication
+  
 🎯 Final Result
+
 The Smart Parking System combines vehicle distance sensing, temperature and humidity monitoring, automated gate control, safety logic, real-time data processing, statistics, visualization and two-way communication.
 
 The system monitors approaching vehicles, measures environmental conditions, controls a physical parking barrier, checks for detected obstacles during gate operation and provides real-time monitoring and control through a customized Node-RED Dashboard.
