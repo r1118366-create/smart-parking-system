@@ -465,7 +465,6 @@ The physical system was tested during development, including dashboard controls,
 
 smart-parking-system/
 ├── arduino/
-│   └── SmartParking_Memory/
 │       └── SmartParking_Memory.ino
 ├── node-red/
 │   ├── flows.json
