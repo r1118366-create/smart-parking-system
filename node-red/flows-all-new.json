@@ -1,0 +1,2526 @@
+[
+    {
+        "id": "a005eb20e6cb321d",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "37ec56a08205dce6",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "e5d9e1f6734eec43",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "d614d2949824b738",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "419aaf858b270b0b",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "1adfbd3150039b8f",
+        "type": "ui-theme",
+        "name": "parking theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "9d830f7b65446afb",
+        "type": "ui-page",
+        "name": "smart parking - Live Monitor",
+        "ui": "d614d2949824b738",
+        "path": "/page2",
+        "icon": "parking",
+        "layout": "grid",
+        "theme": "1adfbd3150039b8f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "fbd60af515e17b96",
+        "type": "ui-group",
+        "name": "Live System Status",
+        "page": "9d830f7b65446afb",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "1c95312842d4c479",
+        "type": "ui-page",
+        "name": "Statistics & Control",
+        "ui": "d614d2949824b738",
+        "path": "/statistics",
+        "icon": "S & C",
+        "layout": "grid",
+        "theme": "1adfbd3150039b8f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "e0e2216570da7802",
+        "type": "ui-group",
+        "name": "System Settings",
+        "page": "1c95312842d4c479",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f070043a5a5eb6b1",
+        "type": "ui-group",
+        "name": "LCD Control",
+        "page": "1c95312842d4c479",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "6a95ac770a38e579",
+        "type": "ui-group",
+        "name": "Environmental Monitoring",
+        "page": "9d830f7b65446afb",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a8377b1b5efa6696",
+        "type": "ui-group",
+        "name": "Advanced Statistics",
+        "page": "1c95312842d4c479",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "9cdfa7df276acbff",
+        "type": "serial in",
+        "z": "a005eb20e6cb321d",
+        "name": "",
+        "serial": "37ec56a08205dce6",
+        "x": 5150,
+        "y": 460,
+        "wires": [
+            [
+                "cb82b6dd04bcb3dc",
+                "2820a37be6cefe3e",
+                "a8cadcc3736def41",
+                "f52dafbbc8e20ef3",
+                "cf44afecc9b71e1a",
+                "50be9070e794ecdd",
+                "952a9cf3dc28d734",
+                "d628ca0929e04bc8",
+                "d341bc02aed0061f",
+                "667576724bc61e6b",
+                "602642cd1ae9c071"
+            ]
+        ]
+    },
+    {
+        "id": "cb82b6dd04bcb3dc",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Distance logic",
+        "func": "let text = String(msg.payload).trim();\n\n// Validate the distance message using regex\nlet match = text.match(/^Distance:\\s*(\\d+(?:\\.\\d+)?)$/);\n\nif (!match) return null;\n\nlet value = Number(match[1]);\n\n// Reject invalid and out-of-range readings\nif (value < 2 || value > 400) return null;\n\nmsg.payload = value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5860,
+        "y": 420,
+        "wires": [
+            [
+                "22e2453c526f6325",
+                "57d9a79ba3619a3c",
+                "1f48fbeaae7b0a94",
+                "954b30df0f03e569"
+            ]
+        ]
+    },
+    {
+        "id": "22e2453c526f6325",
+        "type": "ui-gauge",
+        "z": "a005eb20e6cb321d",
+        "name": "distance",
+        "group": "a8377b1b5efa6696",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "distance",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 6160,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4e5d66c59b771fc5",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "name": "parking status",
+        "label": "parking status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "parking-status",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6320,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "57d9a79ba3619a3c",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "parking logic",
+        "func": "let distance = Number(msg.payload);\nlet threshold = flow.get(\"parkingThreshold\") ?? 30;\n\n// Ignore invalid sensor readings\nif (!Number.isFinite(distance)) return null;\n\n// Determine parking status\nmsg.payload = (distance === 999 || distance > threshold)\n    ? \"FREE\" : \"OCCUPIED\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6110,
+        "y": 220,
+        "wires": [
+            [
+                "4e5d66c59b771fc5"
+            ]
+        ]
+    },
+    {
+        "id": "1aeb3e52e98e7c78",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "name": "gate status",
+        "label": "Gate Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "gate-status",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 5930,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "2820a37be6cefe3e",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "gate logic",
+        "func": "let text = String(msg.payload).trim();\n\n// Validate gate status using regex\nlet match = text.match(/^GATE:(OPEN|CLOSED)$/);\n\nif (!match) return null;\n\nmsg.payload = match[1];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5760,
+        "y": 480,
+        "wires": [
+            [
+                "1aeb3e52e98e7c78"
+            ]
+        ]
+    },
+    {
+        "id": "c4856623c82c82b3",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "cars entered",
+        "label": "Cars Entered",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6050,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "b7fe86bef9c71bd1",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "System Status (OFF/ON)",
+        "label": "System Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "system-status",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6070,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "d11811199dbf9716",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "Mode Status",
+        "label": "Mode Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "mode-status",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6070,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "d55038bed9481fe8",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "temperature °C",
+        "label": "Temperature °C",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "alarm-status",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 5740,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "a8cadcc3736def41",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "car logic",
+        "func": "let text = String(msg.payload).trim();\n\n// Validate the car counter\nlet match = text.match(/^CARS:(\\d+)$/);\n\nif (!match) return null;\n\nmsg.payload = Number(match[1]);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5760,
+        "y": 540,
+        "wires": [
+            [
+                "c4856623c82c82b3"
+            ]
+        ]
+    },
+    {
+        "id": "f52dafbbc8e20ef3",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "System logic",
+        "func": "let text = String(msg.payload).trim();\n\nif (text === \"SYSTEM:ON\") {\n    msg.payload = \"ON\";\n    return msg;\n}\n\nif (text === \"SYSTEM:OFF\") {\n    msg.payload = \"OFF\";\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5750,
+        "y": 620,
+        "wires": [
+            [
+                "b7fe86bef9c71bd1"
+            ]
+        ]
+    },
+    {
+        "id": "cf44afecc9b71e1a",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "mode logic",
+        "func": "let text = String(msg.payload).trim();\n\nif (text === \"MODE:AUTO\") {\n    msg.payload = \"AUTO\";\n    return msg;\n}\n\nif (text === \"MODE:MANUAL\") {\n    msg.payload = \"MANUAL\";\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5710,
+        "y": 680,
+        "wires": [
+            [
+                "d11811199dbf9716"
+            ]
+        ]
+    },
+    {
+        "id": "50be9070e794ecdd",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "temperature logic",
+        "func": "let text = String(msg.payload).trim();\n\n// Validate temperature message using regex\nlet match = text.match(/^TEMP:(-?\\d+(?:\\.\\d+)?)$/);\n\nif (!match) return null;\n\nlet value = Number(match[1]);\n\n// Validate DHT11 temperature range\nif (!Number.isFinite(value) || value < 0 || value > 50) {\n    return null;\n}\n\nmsg.payload = value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5470,
+        "y": 760,
+        "wires": [
+            [
+                "d55038bed9481fe8",
+                "83fa3143bd92ae37",
+                "1940f0fb42d87405"
+            ]
+        ]
+    },
+    {
+        "id": "ded7940ee7849aa2",
+        "type": "ui-chart",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "name": "Distance Chart",
+        "label": "Distance over time",
+        "order": 10,
+        "chartType": "line",
+        "category": "Distance",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Distance (cm)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "400",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "0",
+        "showLegend": true,
+        "removeOlder": "2",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 6960,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1f48fbeaae7b0a94",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Chart filter",
+        "func": "// Validate distance readings\nlet d = Number(msg.payload);\n\nif (!Number.isFinite(d) || d < 2 || d > 400) {\n    return null;\n}\n\nmsg.payload = d;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6130,
+        "y": 480,
+        "wires": [
+            [
+                "ded7940ee7849aa2",
+                "dcd717a4b4f39ed8",
+                "ca0973eca69e794c"
+            ]
+        ]
+    },
+    {
+        "id": "dcd717a4b4f39ed8",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Distance statistics",
+        "func": "let d = Number(msg.payload);\n\n// Validate distance\nif (!Number.isFinite(d) || d < 2 || d > 400) {\n    return null;\n}\n\nlet values = context.get(\"values\") || [];\nlet minRecord = context.get(\"minRecord\");\nlet maxRecord = context.get(\"maxRecord\");\n\n// Reset statistics\nif (flow.get(\"resetStats\")) {\n    values = [];\n    minRecord = null;\n    maxRecord = null;\n    flow.set(\"resetStats\", false);\n}\n\n// Current timestamp\nlet now = new Date().toLocaleString(\"en-GB\");\n\n// Moving average of last 20 readings\nvalues.push(d);\n\nif (values.length > 20) {\n    values.shift();\n}\n\nlet sum = values.reduce((a, b) => a + b, 0);\nlet avg = sum / values.length;\n\n// Minimum distance and timestamp\nif (!minRecord || d < minRecord.value) {\n    minRecord = { value: d, time: now };\n}\n\n// Maximum distance and timestamp\nif (!maxRecord || d > maxRecord.value) {\n    maxRecord = { value: d, time: now };\n}\n\n// Save statistics\ncontext.set(\"values\", values);\ncontext.set(\"minRecord\", minRecord);\ncontext.set(\"maxRecord\", maxRecord);\n\n// Send results\nreturn [\n    { payload: Number(avg.toFixed(2)) },\n    { payload: Number(minRecord.value.toFixed(2)) },\n    { payload: Number(maxRecord.value.toFixed(2)) },\n    { payload: minRecord.time },\n    { payload: maxRecord.time }\n];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6290,
+        "y": 660,
+        "wires": [
+            [
+                "7915c178062b890c"
+            ],
+            [
+                "97cc61766f20c45a"
+            ],
+            [
+                "2a096f1d2def6327"
+            ],
+            [
+                "8803f12407233779"
+            ],
+            [
+                "2fd08df7d98d07ac"
+            ]
+        ]
+    },
+    {
+        "id": "7915c178062b890c",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "name": "Average Distance",
+        "label": "Average Distance",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "distance-stat",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6510,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "97cc61766f20c45a",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 13,
+        "width": 0,
+        "height": 0,
+        "name": "Minimum Distance",
+        "label": "Minimum Distance",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": " distance-stat",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6510,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "2a096f1d2def6327",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "name": "Maximum Distance",
+        "label": "Maximum Distance",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "distance-stat",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6510,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "ca0973eca69e794c",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Distance Trend",
+        "func": "if (msg.reset === true) {\n    context.set(\"previous\", undefined);\n    msg.payload = \"→ STABLE\";\n    return msg;\n}\n\nlet current = Number(msg.payload);\nif (!Number.isFinite(current)) return null;\n\nlet previous = context.get(\"previous\");\ncontext.set(\"previous\", current);\n\nif (previous === undefined) {\n    msg.payload = \"→ STABLE\";\n} else if (current > previous + 0.5) {\n    msg.payload = \"↑ INCREASING\";\n} else if (current < previous - 0.5) {\n    msg.payload = \"↓ DECREASING\";\n} else {\n    msg.payload = \"→ STABLE\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6960,
+        "y": 400,
+        "wires": [
+            [
+                "045daaa88081d817"
+            ]
+        ]
+    },
+    {
+        "id": "045daaa88081d817",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "Distance Trend",
+        "label": "Distance Trend",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 7160,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "a74c525e0f510aca",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Set Arduino Settings",
+        "func": "// Validate dashboard settings before sending\nlet command = String(msg.topic).trim();\nlet text = String(msg.payload).trim();\n\nconst limits = {\n    SET_DETECT: [2, 400],\n    SET_WARNING: [2, 400],\n    SET_DANGER: [2, 400],\n    SET_OPEN: [2, 400],\n    SET_HUMIDITY: [0, 100],\n    SET_OPEN_TIME: [5, 60],\n    SET_ALERT_TIME: [1, 60]\n};\n\n// Validate command and numeric format\nif (!Object.hasOwn(limits, command)) return null;\nif (!/^\\d+(\\.\\d+)?$/.test(text)) return null;\n\nlet value = Number(text);\nlet [min, max] = limits[command];\n\n// Reject out-of-range values\nif (!Number.isFinite(value) || value < min || value > max) {\n    return null;\n}\n\n// Time settings must be whole seconds\nif (command.endsWith(\"_TIME\") && !Number.isInteger(value)) {\n    return null;\n}\n\n// Send validated command\nmsg.payload = command + \":\" + value + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6800,
+        "y": 900,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "875420d59b3ff789",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "name": "open gate",
+        "label": "open gate",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "open-gate-btn",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"OPEN\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6300,
+        "y": 1080,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "63b9597865e15f37",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "name": "close gate",
+        "label": "close gate",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "close-gate-btn",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"CLOSE\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6290,
+        "y": 1120,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "880873c2c3882a81",
+        "type": "serial out",
+        "z": "a005eb20e6cb321d",
+        "name": "Arduino Commands ",
+        "serial": "37ec56a08205dce6",
+        "x": 6920,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "b685f24223c0b162",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "name": "Reset Statistics",
+        "label": "RESET STATISTICS",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "reset-stats-btn",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "RESET",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6420,
+        "y": 460,
+        "wires": [
+            [
+                "4749bda9f5ba9356"
+            ]
+        ]
+    },
+    {
+        "id": "4749bda9f5ba9356",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "RESET STATISTICS",
+        "func": "flow.set(\"resetStats\", true);\nflow.set(\"warningEvents\", 0);\nflow.set(\"dangerEvents\", 0);\n\nmsg.payload = [];\nmsg.reset = true;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6700,
+        "y": 460,
+        "wires": [
+            [
+                "ded7940ee7849aa2",
+                "ca0973eca69e794c",
+                "10eea61b636872a6",
+                "954b30df0f03e569"
+            ]
+        ]
+    },
+    {
+        "id": "b8a374c47c49ce9e",
+        "type": "ui-template",
+        "z": "a005eb20e6cb321d",
+        "group": "",
+        "page": "",
+        "ui": "d614d2949824b738",
+        "name": "smart parking custom",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "/* SMART PARKING - CUSTOM DASHBOARD */\n\n/* Main background */\nbody {\n    background: #f4f7fb !important;\n}\n\n/* Navigation bar */\n.v-toolbar {\n    background: linear-gradient(135deg, #0f172a, #1e3a5f) !important;\n    color: white !important;\n}\n\n/* Dashboard groups */\n.nrdb-ui-group,\n.v-card {\n    border-radius: 14px !important;\n    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;\n}\n\n/* Group titles */\n.nrdb-ui-group-header {\n    font-weight: 700 !important;\n    font-size: 18px !important;\n    color: #1e293b !important;\n}\n\n/* Buttons */\n.v-btn {\n    border-radius: 8px !important;\n    font-weight: 700 !important;\n    letter-spacing: 0.5px !important;\n    transition: filter 0.2s ease;\n}\n\n.v-btn:hover {\n    filter: brightness(1.08);\n}\n\n/* Text values */\n.nrdb-ui-text {\n    font-weight: 600 !important;\n}\n\n/* Input fields */\n.v-field {\n    border-radius: 10px !important;\n}\n\n/* Charts */\ncanvas {\n    border-radius: 12px !important;\n}\n\n/* Sidebar */\n.v-navigation-drawer {\n    background: #ffffff !important;\n}\n\n/* Widget spacing */\n.nrdb-ui-widget {\n    margin-bottom: 0 !important;\n}\n\n/* Gate controls */\n.open-gate-btn .v-btn {\n    background: #16a34a !important;\n    color: white !important;\n}\n\n.close-gate-btn .v-btn {\n    background: #dc2626 !important;\n    color: white !important;\n}\n\n.reset-stats-btn .v-btn {\n    background: #ea580c !important;\n    color: white !important;\n}\n\n/* Live system status */\n.alarm-status,\n.mode-status,\n.system-status,\n.gate-status,\n.parking-status {\n    background: #f8fafc !important;\n    border: 1px solid #e2e8f0 !important;\n    border-radius: 10px !important;\n    padding: 8px 12px !important;\n    font-weight: 700 !important;\n}\n\n/* Warning events card */\n.warning-events {\n    background: #fff7ed !important;\n    border-left: 5px solid #f59e0b !important;\n    border-radius: 10px !important;\n    color: #92400e !important;\n    padding: 10px !important;\n}\n\n/* Danger events card */\n.danger-events {\n    background: #fef2f2 !important;\n    border-left: 5px solid #dc2626 !important;\n    border-radius: 10px !important;\n    color: #991b1b !important;\n    padding: 10px !important;\n}\n\n/* Humidity duration card */\n.humidity-duration {\n    background: #eff6ff !important;\n    border-left: 5px solid #0284c7 !important;\n    border-radius: 10px !important;\n    color: #075985 !important;\n    padding: 10px !important;\n}\n\n/* Distance statistics cards */\n.distance-stat {\n    background: #f8fafc !important;\n    border: 1px solid #e2e8f0 !important;\n    border-radius: 10px !important;\n    padding: 8px !important;\n}\n\n/* Timestamp cards */\n.timestamp-stat {\n    background: #f1f5f9 !important;\n    border-radius: 8px !important;\n    color: #475569 !important;\n    font-size: 13px !important;\n}",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 6020,
+        "y": 1060,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "952a9cf3dc28d734",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Humidity logic",
+        "func": "let text = String(msg.payload).trim();\n\n// Validate humidity using regex\nlet match = text.match(/^HUM:(\\d+(?:\\.\\d+)?)$/);\n\nif (!match) return null;\n\nlet value = Number(match[1]);\n\n// Humidity must be between 0 and 100%\nif (value < 0 || value > 100) return null;\n\nmsg.payload = value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6900,
+        "y": 160,
+        "wires": [
+            [
+                "d5a39afcdb4b90cb",
+                "2ff4b0e3824448c3",
+                "03b376d875e1f0de",
+                "10eea61b636872a6"
+            ]
+        ]
+    },
+    {
+        "id": "d5a39afcdb4b90cb",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Humidity %",
+        "label": "Humidity %",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "alarm-status",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 7190,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "cad402efb8de04f8",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Detection Distance",
+        "label": "Detection Distance (cm)",
+        "order": 16,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_DETECT",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6530,
+        "y": 740,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "1f6f50e782c09658",
+        "type": "debug",
+        "z": "a005eb20e6cb321d",
+        "name": "Arduino Response",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 6170,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "d628ca0929e04bc8",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Settings Response",
+        "func": "let text = String(msg.payload).trim();\n\n// Show command responses and settings\nif (/^(CMD:|DETECT_LIMIT:|WARNING_LIMIT:|DANGER_LIMIT:|OPEN_LIMIT:|HUM_LIMIT:|OPEN_TIME:|ALERT_TIME:)/.test(text)) {\n   return msg;\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5830,
+        "y": 320,
+        "wires": [
+            [
+                "1f6f50e782c09658"
+            ]
+        ]
+    },
+    {
+        "id": "7b01b0797e88bacb",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Humidity Alert Time",
+        "label": "Humidity Alert Time (sec)",
+        "order": 15,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_ALERT_TIME",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6550,
+        "y": 980,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "c9bbfea05ecac63b",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Warning Distance",
+        "label": "Warning Distance (cm)",
+        "order": 14,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_WARNING",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6530,
+        "y": 780,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "eb81571b7c1ee2a8",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Danger Distance",
+        "label": "Danger Distance (cm)",
+        "order": 13,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_DANGER",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6530,
+        "y": 820,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "50881523859e7645",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Gate Opening Distance",
+        "label": "Gate Opening Distance (cm)",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_OPEN",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6530,
+        "y": 860,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "006405061603f85d",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Humidity Limit",
+        "label": "Humidity Limit (%)",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_HUMIDITY",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6560,
+        "y": 900,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "c5e5657b229be95c",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Gate Open Time",
+        "label": "Gate Open Time(sec)",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "topic": "SET_OPEN_TIME",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 6540,
+        "y": 940,
+        "wires": [
+            [
+                "a74c525e0f510aca"
+            ]
+        ]
+    },
+    {
+        "id": "d341bc02aed0061f",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Sync Settings",
+        "func": "let text = String(msg.payload).trim();\n\n// Read confirmed settings from Arduino\nlet match = text.match(/^(DETECT_LIMIT|WARNING_LIMIT|DANGER_LIMIT|OPEN_LIMIT|HUM_LIMIT|OPEN_TIME|ALERT_TIME):(\\d+(?:\\.\\d+)?)$/);\n\nif (!match) return null;\n\nlet value = Number(match[2]);\n\n// Synchronize adjustable thresholds\nif (match[1] === \"DETECT_LIMIT\")\n    flow.set(\"parkingThreshold\", value);\n\nif (match[1] === \"WARNING_LIMIT\")\n    flow.set(\"warningCM\", value);\n\nif (match[1] === \"DANGER_LIMIT\")\n    flow.set(\"dangerCM\", value);\nif (match[1] === \"HUM_LIMIT\")\n    flow.set(\"humidityLimit\", value);\n\nlet keys = [\n    \"DETECT_LIMIT\",\n    \"WARNING_LIMIT\",\n    \"DANGER_LIMIT\",\n    \"OPEN_LIMIT\",\n    \"HUM_LIMIT\",\n    \"OPEN_TIME\",\n    \"ALERT_TIME\"\n];\n\nlet outputs = Array(7).fill(null);\n\noutputs[keys.indexOf(match[1])] = {\n    payload: value\n};\n\nreturn outputs;",
+        "outputs": 7,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6260,
+        "y": 880,
+        "wires": [
+            [
+                "cad402efb8de04f8"
+            ],
+            [
+                "c9bbfea05ecac63b"
+            ],
+            [
+                "eb81571b7c1ee2a8"
+            ],
+            [
+                "50881523859e7645"
+            ],
+            [
+                "006405061603f85d"
+            ],
+            [
+                "c5e5657b229be95c"
+            ],
+            [
+                "7b01b0797e88bacb"
+            ]
+        ]
+    },
+    {
+        "id": "d1f2a0fbdd295324",
+        "type": "inject",
+        "z": "a005eb20e6cb321d",
+        "name": "Request Settings",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "payload": "\"STATUS\\n\"",
+        "payloadType": "jsonata",
+        "x": 6370,
+        "y": 1040,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "0f971aa3ca34728a",
+        "type": "ui-switch",
+        "z": "a005eb20e6cb321d",
+        "name": "\t System Power",
+        "label": "\t System Power",
+        "group": "e0e2216570da7802",
+        "order": 9,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": true,
+        "topic": "SYSTEM",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread-swapped",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 6140,
+        "y": 1320,
+        "wires": [
+            [
+                "217008be93f2367f"
+            ]
+        ]
+    },
+    {
+        "id": "d79ee7e14e6e6992",
+        "type": "ui-switch",
+        "z": "a005eb20e6cb321d",
+        "name": "Humidity Alert",
+        "label": "Humidity Alert",
+        "group": "e0e2216570da7802",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": true,
+        "topic": "HUMIDITY",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread-swapped",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 6160,
+        "y": 1580,
+        "wires": [
+            [
+                "217008be93f2367f"
+            ]
+        ]
+    },
+    {
+        "id": "65a2534ee2ddbf37",
+        "type": "ui-switch",
+        "z": "a005eb20e6cb321d",
+        "name": "Gate Lock",
+        "label": "Gate Lock",
+        "group": "e0e2216570da7802",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": true,
+        "topic": "LOCK",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread-swapped",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 6150,
+        "y": 1540,
+        "wires": [
+            [
+                "217008be93f2367f"
+            ]
+        ]
+    },
+    {
+        "id": "9577558443aead9d",
+        "type": "ui-switch",
+        "z": "a005eb20e6cb321d",
+        "name": "Buzzer Sound",
+        "label": "Buzzer Sound",
+        "group": "e0e2216570da7802",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": true,
+        "topic": "SOUND",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread-swapped",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 6160,
+        "y": 1500,
+        "wires": [
+            [
+                "217008be93f2367f"
+            ]
+        ]
+    },
+    {
+        "id": "5344e6264f0814e5",
+        "type": "ui-switch",
+        "z": "a005eb20e6cb321d",
+        "name": "Automatic Mode",
+        "label": "Automatic Mode",
+        "group": "e0e2216570da7802",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": true,
+        "topic": "MODE",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread-swapped",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 6160,
+        "y": 1460,
+        "wires": [
+            [
+                "217008be93f2367f"
+            ]
+        ]
+    },
+    {
+        "id": "217008be93f2367f",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "System Commands",
+        "func": "// Convert switch values to Arduino commands\nlet commands = {\n    SYSTEM: [\"SYSTEM_OFF\", \"SYSTEM_ON\"],\n    MODE: [\"MANUAL\", \"AUTO\"],\n    SOUND: [\"SOUND_OFF\", \"SOUND_ON\"],\n    LOCK: [\"UNLOCK\", \"LOCK\"],\n    HUMIDITY: [\"HUM_OFF\", \"HUM_ON\"]\n};\n\nlet pair = commands[msg.topic];\n\nif (!pair || typeof msg.payload !== \"boolean\")\n    return null;\n\nmsg.payload = pair[msg.payload ? 1 : 0] + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6430,
+        "y": 1460,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "667576724bc61e6b",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Sync Controls",
+        "func": "let text = String(msg.payload).trim();\n\n// Synchronize Arduino states with dashboard switches\nlet states = [\n    [\"SYSTEM:ON\", \"SYSTEM:OFF\"],\n    [\"MODE:AUTO\", \"MODE:MANUAL\"],\n    [\"SOUND:ON\", \"SOUND:OFF\"],\n    [\"LOCK:ON\", \"LOCK:OFF\"],\n    [\"HUM_ENABLED:ON\", \"HUM_ENABLED:OFF\"]\n];\n\nlet outputs = Array(5).fill(null);\n\nfor (let i = 0; i < states.length; i++) {\n    if (states[i].includes(text)) {\n        outputs[i] = {\n            payload: text === states[i][0]\n        };\n        return outputs;\n    }\n}\n\nreturn null;",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5800,
+        "y": 1420,
+        "wires": [
+            [
+                "0f971aa3ca34728a"
+            ],
+            [
+                "5344e6264f0814e5"
+            ],
+            [
+                "9577558443aead9d"
+            ],
+            [
+                "65a2534ee2ddbf37"
+            ],
+            [
+                "d79ee7e14e6e6992"
+            ]
+        ]
+    },
+    {
+        "id": "72d7cd0e0709c301",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Reset Humidity Alert",
+        "label": "Reset Humidity Alert",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"HUM_RESET\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "\t #ea580c",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6520,
+        "y": 1240,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "09d5a69f32d977b8",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Show Cars",
+        "label": "Show Cars",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"SHOW_CARS\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#475569",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6530,
+        "y": 1280,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "2b1387d42472125a",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Show Distance",
+        "label": "Show Distance",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"SHOW_DISTANCE\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#0891b2",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6540,
+        "y": 1320,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "65c1e31361d7fd81",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "e0e2216570da7802",
+        "name": "Run Demo",
+        "label": "Run Demo",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"DEMO\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#2563eb",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6510,
+        "y": 1200,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "7506b4bc0a6cc77f",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "f070043a5a5eb6b1",
+        "name": " LCD Line 1",
+        "label": "\t LCD Line 1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "topic": "LCD1",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 7110,
+        "y": 680,
+        "wires": [
+            [
+                "75b12b196bb44b8f"
+            ]
+        ]
+    },
+    {
+        "id": "ca7dd0f0c0e0fce1",
+        "type": "ui-text-input",
+        "z": "a005eb20e6cb321d",
+        "group": "f070043a5a5eb6b1",
+        "name": "LCD Line 2",
+        "label": "LCD Line 2",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "topic": "LCD2",
+        "topicType": "str",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 7110,
+        "y": 720,
+        "wires": [
+            [
+                "75b12b196bb44b8f"
+            ]
+        ]
+    },
+    {
+        "id": "75b12b196bb44b8f",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "LCD Commands",
+        "func": "// Validate LCD text and send to Arduino\nlet text = String(msg.payload);\n\nif (![\"LCD1\", \"LCD2\"].includes(msg.topic))\n    return null;\n\nif (!/^[\\x20-\\x7E]{0,16}$/.test(text))\n    return null;\n\nmsg.payload = msg.topic + \":\" + text + \"\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 7320,
+        "y": 700,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ]
+        ]
+    },
+    {
+        "id": "f38aaa5ee522ccaa",
+        "type": "ui-button",
+        "z": "a005eb20e6cb321d",
+        "group": "f070043a5a5eb6b1",
+        "name": "LCD Auto",
+        "label": "RESET LCD",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "\"LCD_AUTO\\n\"",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#2563eb",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 6740,
+        "y": 640,
+        "wires": [
+            [
+                "4df0dbed5cc91c7f"
+            ]
+        ]
+    },
+    {
+        "id": "4df0dbed5cc91c7f",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Reset LCD",
+        "func": "return [\n    { payload: \"LCD_AUTO\\n\" },\n    { payload: \"\" },\n    { payload: \"\" }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6910,
+        "y": 640,
+        "wires": [
+            [
+                "880873c2c3882a81"
+            ],
+            [
+                "7506b4bc0a6cc77f"
+            ],
+            [
+                "ca7dd0f0c0e0fce1"
+            ]
+        ]
+    },
+    {
+        "id": "954b30df0f03e569",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Distance Alert",
+        "func": "// Reset event counters\nif (msg.reset === true) {\n    flow.set(\"warningEvents\", 0);\n    flow.set(\"dangerEvents\", 0);\n    context.set(\"candidate\", null);\n    return [null, {payload: 0}, {payload: 0}];\n}\n\nlet d = Number(msg.payload);\nlet warning = flow.get(\"warningCM\") ?? 20;\nlet danger = flow.get(\"dangerCM\") ?? 10;\n\nif (!Number.isFinite(d)) return null;\n\nlet state;\n\n// Determine distance status\nif (d === 999) {\n    state = \"NO ECHO\";\n    msg.payload = \"NO ECHO\";\n    msg.color = \"#64748b\";\n} else if (d < 2 || d > 400) {\n    return null;\n} else if (d <= danger) {\n    state = \"DANGER\";\n    msg.payload = \"DANGER - TOO CLOSE\";\n    msg.color = \"#dc2626\";\n} else if (d <= warning) {\n    state = \"WARNING\";\n    msg.payload = \"WARNING - SLOW DOWN\";\n    msg.color = \"#f59e0b\";\n} else {\n    state = \"SAFE\";\n    msg.payload = \"SAFE - AREA CLEAR\";\n    msg.color = \"#16a34a\";\n}\n\n// Read counters and previous state\nlet warnings = flow.get(\"warningEvents\") || 0;\nlet dangers = flow.get(\"dangerEvents\") || 0;\nlet previous = context.get(\"previousState\");\nlet candidate = context.get(\"candidate\");\nlet now = Date.now();\n\n// Confirm stable state before counting\nif (state !== candidate) {\n    context.set(\"candidate\", state);\n    context.set(\"candidateSince\", now);\n} else if (state !== previous &&\n           now - context.get(\"candidateSince\") >= 300) {\n\n    if (state === \"WARNING\") warnings++;\n    if (state === \"DANGER\") dangers++;\n\n    context.set(\"previousState\", state);\n}\n\n// Save counters\nflow.set(\"warningEvents\", warnings);\nflow.set(\"dangerEvents\", dangers);\n\nreturn [\n    msg,\n    {payload: warnings},\n    {payload: dangers}\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6400,
+        "y": 340,
+        "wires": [
+            [
+                "8fd43c3ded475c99"
+            ],
+            [
+                "84056a1673070d6b"
+            ],
+            [
+                "bce617cda6c3a4c4"
+            ]
+        ]
+    },
+    {
+        "id": "8fd43c3ded475c99",
+        "type": "ui-template",
+        "z": "a005eb20e6cb321d",
+        "group": "fbd60af515e17b96",
+        "page": "",
+        "ui": "",
+        "name": "Distance Alert Display",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "head": "",
+        "format": "<template>\n  <div :style=\"{\n    backgroundColor: msg?.color || '#64748b',\n    color: 'white',\n    padding: '12px',\n    borderRadius: '8px',\n    textAlign: 'center',\n    fontWeight: 'bold'\n  }\">\n    {{ msg?.payload || 'WAITING FOR DATA' }}\n  </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 6640,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "83fa3143bd92ae37",
+        "type": "ui-gauge",
+        "z": "a005eb20e6cb321d",
+        "name": "\t Temperature Gauge",
+        "group": "fbd60af515e17b96",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "\t °C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 5740,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2ff4b0e3824448c3",
+        "type": "ui-gauge",
+        "z": "a005eb20e6cb321d",
+        "name": "Humidity Gauge",
+        "group": "fbd60af515e17b96",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 7200,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1940f0fb42d87405",
+        "type": "ui-chart",
+        "z": "a005eb20e6cb321d",
+        "group": "6a95ac770a38e579",
+        "name": "Temperature Chart",
+        "label": " Temperature over time",
+        "order": 1,
+        "chartType": "line",
+        "category": "\t Temperature",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "50",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "0",
+        "showLegend": true,
+        "removeOlder": "2",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 5730,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "03b376d875e1f0de",
+        "type": "ui-chart",
+        "z": "a005eb20e6cb321d",
+        "group": "6a95ac770a38e579",
+        "name": "Humidity Chart",
+        "label": " Humidity over time",
+        "order": 2,
+        "chartType": "line",
+        "category": " Humidity",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "%",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "0",
+        "showLegend": true,
+        "removeOlder": "2",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "4",
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 7200,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "84056a1673070d6b",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 8,
+        "width": "3",
+        "height": "1",
+        "name": " Warning Events",
+        "label": "Warning Events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": " warning-events",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6660,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "bce617cda6c3a4c4",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 7,
+        "width": "3",
+        "height": "1",
+        "name": " Danger Events",
+        "label": " Danger Events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "danger-events",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6660,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "8803f12407233779",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 11,
+        "width": "6",
+        "height": "1",
+        "name": " Minimum Recorded At",
+        "label": " Minimum Recorded At",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "timestamp-stat",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6520,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "2fd08df7d98d07ac",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 10,
+        "width": "6",
+        "height": "1",
+        "name": "Maximum Recorded At",
+        "label": "Maximum Recorded At",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "timestamp-stat",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 6520,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "10eea61b636872a6",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "Humidity Duration",
+        "func": "if (msg.reset === true) {\n    context.set(\"total\", 0);\n    context.set(\"lastTime\", undefined);\n    context.set(\"wasAbove\", false);\n\n    return { payload: \"00:00:00\" };\n}\nlet h = Number(msg.payload);\n\nif (!Number.isFinite(h) || h < 0 || h > 100)\n    return null;\n\nlet limit = flow.get(\"humidityLimit\") ?? 60;\nlet now = Date.now();\n\nlet total = context.get(\"total\") || 0;\nlet lastTime = context.get(\"lastTime\");\nlet wasAbove = context.get(\"wasAbove\");\n\n// Accumulate time above humidity limit\nif (lastTime !== undefined && wasAbove) {\n    let elapsed = now - lastTime;\n\n    if (elapsed >= 0 && elapsed <= 5000) {\n        total += elapsed;\n    }\n}\n\ncontext.set(\"total\", total);\ncontext.set(\"lastTime\", now);\ncontext.set(\"wasAbove\", h > limit);\n\n// Convert milliseconds to HH:MM:SS\nlet seconds = Math.floor(total / 1000);\nlet hh = Math.floor(seconds / 3600);\nlet mm = Math.floor((seconds % 3600) / 60);\nlet ss = seconds % 60;\n\nmsg.payload = [hh, mm, ss]\n    .map(v => String(v).padStart(2, \"0\"))\n    .join(\":\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 6950,
+        "y": 320,
+        "wires": [
+            [
+                "850fd8da9bb949d2"
+            ]
+        ]
+    },
+    {
+        "id": "850fd8da9bb949d2",
+        "type": "ui-text",
+        "z": "a005eb20e6cb321d",
+        "group": "a8377b1b5efa6696",
+        "order": 14,
+        "width": "6",
+        "height": "1",
+        "name": "Humidity Duration",
+        "label": "Time Above Humidity Limit",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "humidity-duration",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 7210,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "602642cd1ae9c071",
+        "type": "function",
+        "z": "a005eb20e6cb321d",
+        "name": "No Echo Handler",
+        "func": "// Handle missing ultrasonic echo separately\nlet text = String(msg.payload).trim();\n\nif (!/^Distance:\\s*999(?:\\.0+)?$/.test(text)) {\n    return null;\n}\n\nmsg.payload = 999;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 5830,
+        "y": 260,
+        "wires": [
+            [
+                "57d9a79ba3619a3c",
+                "954b30df0f03e569"
+            ]
+        ]
+    },
+    {
+        "id": "f604429d33e5b74e",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "01 - Serial Communication",
+        "info": "",
+        "x": 5150,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "53fe336ca834a530",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "02 - Sensor Data Validation",
+        "info": "",
+        "x": 5870,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "2bf62a9143cd42e8",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "03 - Live Monitoring",
+        "info": "",
+        "x": 6310,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "9cac16616c78b481",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "04 - Advanced Statistics",
+        "info": "",
+        "x": 6280,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "9cfa92e095086624",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "05 - Settings Synchronization",
+        "info": "",
+        "x": 6240,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "a620ac633360e8d1",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "06 - Settings Validation",
+        "info": "",
+        "x": 6800,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "834e2019db88ab3e",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "07 - System Controls",
+        "info": "",
+        "x": 6440,
+        "y": 1420,
+        "wires": []
+    },
+    {
+        "id": "5d01094046cf6423",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "08 - LCD Control",
+        "info": "",
+        "x": 7320,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "3b53cdd2d8b50f2b",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "09 - Environmental Monitoring",
+        "info": "",
+        "x": 5480,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "4716742329073904",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "10 - Statistics Reset",
+        "info": "",
+        "x": 6710,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "aadecbd504663bcf",
+        "type": "comment",
+        "z": "a005eb20e6cb321d",
+        "name": "11 - Custom Dashboard Styling",
+        "info": "",
+        "x": 6050,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "b0c33e1bfca560b8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
