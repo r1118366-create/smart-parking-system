@@ -60,6 +60,7 @@ The project uses:
 - USB connection to the computer
 
 🔌 Arduino Pin Configuration
+
 Component	Arduino Pin
 Push Button	D2
 Red LED	D3
@@ -84,6 +85,7 @@ The DHT11 module is powered using 5V and GND.
 The LCD contrast pin (VO) is connected to the middle pin of a potentiometer. The two outer potentiometer pins are connected to 5V and GND.
 
 📏 Ultrasonic Distance Detection
+
 The HC-SR04 continuously measures the distance between the parking system and an approaching vehicle.
 Distance	System Behaviour
 More than 30 cm	System ready
@@ -97,7 +99,9 @@ The LCD displays the current system state while the LEDs and buzzer provide visu
 
 Invalid/no-detection ultrasonic readings such as 999 are filtered before being used by the Node-RED chart and statistical calculations.
 
+
 🌡️ DHT11 Temperature & Humidity Monitoring
+
 The DHT11 measures the temperature and relative humidity around the Smart Parking System.
 
 Arduino reads the DHT11 approximately every 2 seconds and sends the measurements to Node-RED using structured Serial messages:
@@ -131,6 +135,7 @@ When the alert is disabled:
 Pressing key 0 again enables the humidity warning system.
 
 🚧 Automatic Gate System
+
 The parking barrier is controlled by a servo motor.
 
 When a vehicle reaches the required distance in Auto Mode, the gate opens automatically.
@@ -145,12 +150,16 @@ CAR IN GATE – PLEASE MOVE
 
 This is a prototype obstacle-detection safeguard, not a certified safety system.
 
+
 🔘 Physical Push Button
+
 The physical push button has two functions:
 - During an active humidity warning, pressing the button acknowledges and turns off the current warning.
 - When no humidity warning is active, the push button provides manual access by opening the parking gate.
 
+
 🎮 IR Remote Functions
+
 Key	Function
 0	Humidity Alert ON / OFF
 1	Open gate
@@ -165,6 +174,7 @@ Key	Function
 
 
 📊 Node-RED Dashboard
+
 Arduino communicates with Node-RED through Serial communication at 9600 baud.
 
 Communication is two-way:
@@ -206,6 +216,7 @@ The Statistics & Control page contains:
 - RESET STATISTICS button
 
 📈 Live Statistics and Why They Are Useful
+
 Node-RED calculates statistics using valid ultrasonic measurements and humidity readings.
 Average Distance
 Average Distance is the arithmetic mean of the last 20 valid readings (or fewer at startup) and provides a more stable representation of recent vehicle distance than relying on one individual ultrasonic measurement.
@@ -229,6 +240,7 @@ Reset
 RESET STATISTICS clears the distance chart, trend state, warning/danger counters and humidity duration. The moving average and extrema restart on the next valid distance reading. The Arduino vehicle counter and environmental charts are not reset by this button.
 
 🎚 Adjustable Parking Threshold
+
 The dashboard includes seven adjustable settings. Values are submitted with Enter and validated before being sent to Arduino. Arduino checks the relative ordering of distance thresholds and reports confirmed settings back to the dashboard.
 Setting	Default	Command
 Detection distance	30 cm	SET_DETECT
@@ -294,7 +306,9 @@ A separate No Echo Handler recognises Distance: 999 (including decimal zeros). I
 LCD control
 Each line accepts up to 16 printable ASCII characters. The LCD Commands function validates the topic and text before sending the command. RESET LCD sends LCD_AUTO and clears both dashboard input fields, restoring the automatic display.
 
+
 ↔️ Two-Way Gate Control
+
 Node-RED sends the commands:
 
 OPEN
@@ -322,6 +336,7 @@ The project includes:
 - Safe Node-RED dashboard gate closing
 
 🎨 Custom Dashboard Design
+
 The Node-RED Dashboard uses FlowFuse Dashboard 2 with ui-template and custom CSS.
 
 The interface includes:
@@ -338,6 +353,7 @@ The interface includes:
 - Separate Live Monitor and Statistics & Control pages
 
 🔌 Wiring and Physical Setup
+
 The final wiring diagram is stored at:
 
 docs/wiring-diagram.jpeg
@@ -425,11 +441,13 @@ The optimized sketch saves 284 bytes of SRAM. It compiled successfully and was u
 Known limitations: no echo is not a reliable indication of an empty path; gauge colour bands are fixed and do not follow adjustable thresholds; the vehicle counter is based on gate-cycle detection rather than independent confirmation of vehicle passage. The prototype is intended for educational demonstration.
 
 🤖 AI Assistance
+
 ChatGPT was used as a learning and debugging assistant during the project, including help with troubleshooting Arduino and Node-RED, Serial communication, dashboard development, and project documentation.
 
 The physical system was tested during development, including dashboard controls, statistics, no-echo handling and the optimized Arduino sketch. These tests do not establish production-level reliability.
 
 🧰 Tools and Technologies
+
 - Arduino IDE
 - LiquidCrystal
 - Servo
@@ -443,6 +461,7 @@ The physical system was tested during development, including dashboard controls,
 - GitHub
 
 📁 Repository Structure
+
 smart-parking-system/
 ├── arduino/
 │   └── SmartParking_Memory/
@@ -459,6 +478,7 @@ smart-parking-system/
 └── README.md
 
 🎥 Demo
+
 The project demonstration includes:
 - Live ultrasonic distance readings
 - Live Temperature
