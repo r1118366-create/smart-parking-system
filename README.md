@@ -1,6 +1,7 @@
 🚗 Smart Parking System
 
 Concept
+
 The Smart Parking System is an Arduino UNO and Node-RED parking assistant designed for drivers and parking operators. An ultrasonic sensor measures the distance of approaching vehicles, while a DHT11 monitors temperature and humidity. A servo operates a model parking barrier, and LEDs, an LCD and a buzzer provide feedback. Obstacle checks help reduce unsafe closing in the prototype. Drivers can use a push button or IR remote, while operators can monitor live readings, review statistics, adjust thresholds and control the gate through a two-way dashboard. The project demonstrates how embedded hardware and real-time data analysis can support parking management.
 
 🎯 Target Tier
