@@ -476,8 +476,12 @@ smart-parking-system/
 │   ├── picture2.jpeg
 │   └── picture 3.jpeg
 └── README.md
+│
+└── demo video smart parking.mp4
+
 
 🎥 Demo
+[Download the Demo Video](https://raw.githubusercontent.com/r1118366-create/smart-parking-system/main/demo%20video%20smart%20parking.mp4)
 
 The project demonstration includes:
 - Live ultrasonic distance readings
